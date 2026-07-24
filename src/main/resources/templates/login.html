@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ 
+    <title>新生入学小程序</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link th:href="@{/admin/css/app.css}" rel="stylesheet">
+        
+  <body>
+        
+     
+    <!-- Login -->
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="wrapper-page">
+              <div class="account-pages">
+                <div class="account-box">
+                  <!-- Logo box-->
+                  <div class="account-logo-box">
+                    <h2 class="text-uppercase text-center">
+                      <a class="text-success">
+                        <span
+                          ><img src="/admin/images/logo_sm.png" alt="" height="28" />
+                          &nbsp;&nbsp;新生入学小程序
+                        </span>
+                      </a>
+                    </h2>
+                  </div>
+
+                  <div class="account-content">    <form  th:action="@{/adminLogin}" method="post">
+                                            <div class="form-group mb-3">
+                                                <label for="emailaddress" class="font-weight-medium">账号</label>
+                                                <input class="form-control" type="text" name="txtUserName" required="" placeholder="请输入账号">
+                                            </div>
+
+                                            <div class="form-group mb-3">
+                                              
+                                                <label for="password" class="font-weight-medium">密码</label>
+                                                <input class="form-control" type="password" required="" id="password" name="txtPassWord"  placeholder="请输入密码">
+                                            </div>
+ 
+
+                                            <div class="form-group row text-center">
+                                                <div class="col-12">
+                                                    <button class="btn btn-block btn-success waves-effect waves-light" type="submit">登录</button>
+                                                </div>
+                                            </div>
+                                        </form> 
+</div>
+                  <!-- end account-content -->
+                </div>
+                <!-- end account-box -->
+              </div>
+              <!-- end account-page-->
+            </div>
+            <!-- end wrapper-page -->
+          </div>
+          <!-- end col -->
+        </div>
+        <!-- end row -->
+      </div>
+      <!-- end container -->
+    </section>
+    <!-- END HOME -->
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.body.classList.add("bg-account-pages");
+      });
+    </script>
+  
+  </body>
+</html>
+
+

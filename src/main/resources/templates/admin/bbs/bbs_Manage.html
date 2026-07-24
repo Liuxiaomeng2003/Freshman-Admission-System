@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head th:replace="@{/admin/head.html}"></head>      
+  <body>
+        
+     
+       
+        <div style="width: 95%; padding: 20px;line-height: 29px;" >
+            <table style="width: 100%;text-align: center">
+    <tr>
+        <td>
+            <form th:action="@{/bbsList}" method="post">
+<strong> 帖子标题:</strong><input name="btitle" type="text" id="btitle" style="width: 150px;"  />
+
+<input name="search" type="submit" border="0" class="btn btn-success w-md"	value='搜索' />
+</form>
+
+        </td>
+    </tr>
+    <tr>
+        <td>           
+            
+    <table style="width:100%;text-align: center" id="show_tab">
+        <thead>
+        <tr>
+        <td >帖子标题</td>
+        <td >帖子内容</td>
+        <td >点击量</td>
+        <td >用户ID</td>
+        <td >发布时间</td>
+        <td>操作</td>
+</tr>
+
+        </thead>
+        <tbody>
+          <tr th:each="bbs : ${bbsList}">
+        <td th:text="${bbs.btitle}"></td>
+        <td th:text="${bbs.bmemo != null && bbs.bmemo.length() > 10 ? bbs.bmemo.substring(0, 10) : bbs.bmemo}"></td>
+        <td th:text="${bbs.nclick}"></td>
+        <td th:text="${bbs.uid}"></td>
+        <td th:text="${bbs.btime}"></td>
+<td>
+        <a th:href="@{/tobbsView(id=${bbs.bid})}">详情</a>&nbsp;
+        <a href="javascript:void(0)" th:data-id="${bbs.bid}" onclick="deleteData('bbsDel',this)")>删除</a>&nbsp;
+        </td>
+        </tr>
+ 
+        </tbody>
+    </table>
+
+
+
+
+
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div th:replace="common/pagination_tag"></div>
+        </td>
+    </tr>
+</table>
+
+
+
+
+        </div>
+    
+  </body>
+</html>
+
+
+

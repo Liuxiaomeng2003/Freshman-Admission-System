@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head th:replace="@{/admin/head.html}"></head>      
+  <body>
+        
+     
+       
+        <div style="width: 95%; padding: 20px;line-height: 29px;" >
+            <table style="width: 100%;text-align: center">
+    <tr>
+        <td>
+            <form th:action="@{/sightsList}" method="post">
+<strong> 建筑名称:</strong><input name="stitle" type="text" id="stitle" style="width: 150px;"  />
+
+<input name="search" type="submit" border="0" class="btn btn-success w-md"	value='搜索' />
+</form>
+
+        </td>
+    </tr>
+    <tr>
+        <td>           
+            
+    <table style="width:100%;text-align: center" id="show_tab">
+        <thead>
+        <tr>
+        <td >建筑名称</td>
+        <td >图片</td>
+        <td >建筑介绍</td>
+        <td >经度</td>
+        <td >纬度</td>
+        <td>操作</td>
+</tr>
+
+        </thead>
+        <tbody>
+          <tr th:each="sights : ${sightsList}">
+        <td th:text="${sights.stitle}"></td>
+        <td><img  th:src="@{${sights.sphoto}}" width="80" height="80" /></td>
+        <td th:text="${sights.smemo != null && sights.smemo.length() > 10 ? sights.smemo.substring(0, 10) : sights.smemo}"></td>
+        <td th:text="${sights.jing}"></td>
+        <td th:text="${sights.wei}"></td>
+<td>
+        <a th:href="@{/tosightsView(id=${sights.id})}">详情</a>&nbsp;
+        <a th:href="@{/tosightsEdit(id=${sights.id})}">编辑</a>&nbsp;
+        <a href="javascript:void(0)" th:data-id="${sights.id}" onclick="deleteData('sightsDel',this)")>删除</a>&nbsp;
+        </td>
+        </tr>
+ 
+        </tbody>
+    </table>
+
+
+
+
+
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div th:replace="common/pagination_tag"></div>
+        </td>
+    </tr>
+</table>
+
+
+
+
+        </div>
+    
+  </body>
+</html>
+
+
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="@{/admin/head.html}"></head>
+
+<body>
+
+
+
+    <div style="width: 95%; padding: 20px;line-height: 29px;">
+        <table style="width: 100%;text-align: center">
+            <tr>
+                <td>
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+
+                    <table style="width:100%;text-align: center" id="show_tab">
+                        <thead>
+                            <tr>
+                                <td>用户ID</td>
+                                <td>留言内容</td>
+                                <td>留言时间</td>
+                                <td>管理员回复</td>
+                                <td>回复时间</td>
+                                <td>操作</td>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr th:each="comments : ${commentsList}">
+                                <td th:text="${comments.uid}"></td>
+                                <td
+                                    th:text="${comments.cmemo != null && comments.cmemo.length() > 10 ? comments.cmemo.substring(0, 10) : comments.cmemo}">
+                                </td>
+                                <td th:text="${comments.ctime}"></td>
+                                <td
+                                    th:text="${comments.canswer != null && comments.canswer.length() > 10 ? comments.canswer.substring(0, 10) : comments.canswer}">
+                                </td>
+                                <td th:text="${comments.catime}"></td>
+                                <td>
+                                    <a th:href="@{/tocommentsView(id=${comments.id})}">详情</a>&nbsp;
+                                    <a th:href="@{/tocommentsEdit(id=${comments.id})}"
+                                        th:if="${comments.canswer == null}">回复</a>&nbsp;
+                                    <a href="javascript:void(0)" th:data-id="${comments.id}"
+                                        onclick="deleteData('commentsDel',this)" )>删除</a>&nbsp;
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+
+
+
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div th:replace="common/pagination_tag"></div>
+                </td>
+            </tr>
+        </table>
+
+
+
+
+    </div>
+
+</body>
+
+</html>

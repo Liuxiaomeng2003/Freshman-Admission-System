@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.BbsansMapper">
+	<select id="findBbsansList" resultType="Bbsans">
+		select * from bbsans 
+	</select>
+
+	<select id="query" parameterType="java.util.Map" resultType="Bbsans">
+	    select  a.*,b.weix as by1, b.wphoto as by2
+        from bbsans a  left join users b on a.uid=b.uid	
+		<where>
+			<if test="id != null and id != 0">
+		    and a.id = #{id}
+			</if>
+			<if test="bid != null and bid != 0">
+		    and a.bid = #{bid}
+			</if>
+			<if test="uid != null and uid != 0">
+		    and a.uid = #{uid}
+			</if>
+			<if test="atime != null and atime != ''">
+		    and a.atime = #{atime}
+			</if>
+			<if test="condition != null and condition != ''">
+		    ${condition} 
+			</if>
+
+		</where>
+
+    order by ${sort} id 
+
+		<if test="page">
+			limit #{offset} ,#{pageSize}
+		</if>
+	</select>
+
+	<select id="getCount" parameterType="java.util.Map" resultType="Int">
+		select count(0) from bbsans a  
+		<where>
+			<if test="id != null and id != 0">
+		    and a.id = #{id}
+			</if>
+			<if test="bid != null and bid != 0">
+		    and a.bid = #{bid}
+			</if>
+			<if test="uid != null and uid != 0">
+		    and a.uid = #{uid}
+			</if>
+			<if test="atime != null and atime != ''">
+		    and a.atime = #{atime}
+			</if>
+			<if test="condition != null and condition != ''">
+		    ${condition} 
+			</if>
+
+		</where>
+	</select>
+
+	<select id="queryBbsansById" parameterType="int" resultType="Bbsans">
+    select  a.*,b.weix as by1, b.wphoto as by2
+     from bbsans a  left join users b on a.uid=b.uid	 where a.id=#{value}
+	</select>
+
+	<insert id="insertBbsans" useGeneratedKeys="true" keyProperty="id" parameterType="Bbsans">
+    insert into bbsans
+    (bid,uid,answer,atime)
+    values
+    (#{bid},#{uid},#{answer},now());
+	</insert>
+
+	<update id="updateBbsans" parameterType="Bbsans">
+    update bbsans 
+		<set>
+			<if test="bid != null ">
+		    bid = #{bid},
+			</if>
+			<if test="uid != null ">
+		    uid = #{uid},
+			</if>
+			<if test="answer != null ">
+		    answer = #{answer},
+			</if>
+			<if test="atime != null ">
+		    atime = #{atime},
+			</if>
+
+		</set>
+		<where>
+			<if test="condition != null and condition != ''">
+      ${condition}
+			</if>
+			<if test="id != null or id != ''"> id=#{id}
+			</if>
+		</where>
+	</update>
+
+
+	<delete id="deleteBbsans" parameterType="int">
+    delete from  bbsans where id=#{value}
+	</delete>
+
+
+
+</mapper>
+
+ 

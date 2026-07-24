@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head th:replace="@{/admin/head.html}"></head>      
+  <body>
+        
+     
+       
+        <div style="width: 95%; padding: 20px;line-height: 29px;" >
+            <table style="width: 100%;text-align: center">
+    <tr>
+        <td>
+            <form th:action="@{/adminList}" method="post">
+<strong> 账号:</strong><input name="lname" type="text" id="lname" style="width: 150px;"  />
+<strong> 姓名:</strong><input name="adname" type="text" id="adname" style="width: 150px;"  />
+
+<input name="search" type="submit" border="0" class="btn btn-success w-md"	value='搜索' />
+</form>
+
+        </td>
+    </tr>
+    <tr>
+        <td>           
+            
+    <table style="width:100%;text-align: center" id="show_tab">
+        <thead>
+        <tr>
+        <td >账号</td>
+        <td >登录密码</td>
+        <td >姓名</td>
+        <td >性别</td>
+        <td >手机号码</td>
+        <td >身份</td>
+        <td>操作</td>
+</tr>
+
+        </thead>
+        <tbody>
+          <tr th:each="admin : ${adminList}">
+        <td th:text="${admin.lname}"></td>
+        <td th:text="${admin.loginpassword}"></td>
+        <td th:text="${admin.adname}"></td>
+        <td th:text="${admin.gender}"></td>
+        <td th:text="${admin.phone}"></td>
+        <td th:text="${admin.arole}"></td>
+<td>
+        <a th:href="@{/toadminEdit(id=${admin.aid})}">编辑</a>&nbsp;
+        <a href="javascript:void(0)" th:data-id="${admin.aid}" onclick="deleteData('adminDel',this)")>删除</a>&nbsp;
+        </td>
+        </tr>
+ 
+        </tbody>
+    </table>
+
+
+
+
+
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div th:replace="common/pagination_tag"></div>
+        </td>
+    </tr>
+</table>
+
+
+
+
+        </div>
+    
+  </body>
+</html>
+
+
+

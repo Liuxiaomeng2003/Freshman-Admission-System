@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head th:replace="@{/admin/head.html}"></head>      
+  <body>
+        
+     
+       
+        <div style="width: 95%; padding: 20px;line-height: 29px;" >
+            <form  th:action="@{/paymentinfoEdit}" method="post"  id="form1">
+    <table style="width: 100%;" id="show_tab">
+        
+<tr><td  style="text-align:right; width:20%;">
+<font style='color:red'>*&nbsp;</font>学号:</td><td>
+<input name="uno" type="text" id="uno" style="width: 200px;" required  th:value='${paymentinfo.uno}' />
+ </td></tr>
+
+<tr><td  style="text-align:right; width:20%;">
+<font style='color:red'>*&nbsp;</font>学费:</td><td>
+<input name="tuition" type="text" id="tuition" style="width: 200px;" required  th:value='${paymentinfo.tuition}' />
+ </td></tr>
+
+<tr><td  style="text-align:right; width:20%;">
+<font style='color:red'>*&nbsp;</font>住宿费:</td><td>
+<input name="dormitoryfee" type="text" id="dormitoryfee" style="width: 200px;" required  th:value='${paymentinfo.dormitoryfee}' />
+ </td></tr>
+
+<tr><td  style="text-align:right; width:20%;">
+<font style='color:red'>*&nbsp;</font>共计金额:</td><td>
+<input name="totalamount" type="text" id="totalamount" style="width: 200px;" required  th:value='${paymentinfo.totalamount}' />
+ </td></tr>
+
+<tr><td  style="text-align:right; width:20%;">
+<font style='color:red'>*&nbsp;</font>缴纳状态:</td><td>
+<input type="radio" name="paymentstatus" value="未缴纳" th:checked="${paymentinfo.paymentstatus} == '未缴纳'" th:text="未缴纳" />
+<input type="radio" name="paymentstatus" value="已缴纳" th:checked="${paymentinfo.paymentstatus} == '已缴纳'" th:text="已缴纳" />
+
+ </td></tr>
+
+
+
+
+        <tr>
+            <td>&nbsp;</td>
+            <td align="left">
+                <input name="id" type="hidden"   th:value='${paymentinfo.id}'>
+                <input type="submit" name="btnAdd" value="保 存"      class="btn btn-success w-md" />
+                <input name="btnReturn" type="button" value="返 回"   class="btn btn-warning w-md"  onclick="history.go(-1);"  />
+            </td>
+        </tr>
+    </table>
+</form>
+
+
+
+        </div>
+    
+  </body>
+</html>
+
+
+
+

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="@{/admin/head.html}"></head>
+
+<body>
+
+
+
+    <div style="width: 95%; padding: 20px;line-height: 29px;">
+        <table style="width: 100%;text-align: center">
+            <tr>
+                <td>
+                    <form th:action="@{/usersList}" method="post">
+                        <strong> 微信昵称:</strong><input name="weix" type="text" id="weix" style="width: 150px;" />
+                        <strong> 学号:</strong><input name="uno" type="text" id="uno" style="width: 150px;" />
+                        <strong> 姓名:</strong><input name="uname" type="text" id="uname" style="width: 150px;" />
+                        <strong> 手机号码:</strong><input name="phone" type="text" id="phone" style="width: 150px;" />
+                        <strong> 邮箱:</strong><input name="email" type="text" id="email" style="width: 180px;" />
+                        <input name="search" type="submit" border="0" class="btn btn-success w-md" value='搜索' />
+                    </form>
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+
+                    <table style="width:100%;text-align: center" id="show_tab">
+                        <thead>
+                            <tr>
+                                <td>微信昵称</td>
+                                <td>微信头像</td>
+                                <td>学号</td>
+                                <td>姓名</td>
+                                <td>性别</td>
+                                <td>手机号码</td>
+                                <td>邮箱</td>
+                                <td>宿舍</td>
+                                <td>注册时间</td>
+                                <td>操作</td>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr th:each="users : ${usersList}">
+                                <td th:text="${users.weix}"></td>
+                                <td><img th:src="@{${users.wphoto}}" width="80" height="80" /></td>
+                                <td th:text="${users.uno}"></td>
+                                <td th:text="${users.uname}"></td>
+                                <td th:text="${users.sex}"></td>
+                                <td th:text="${users.phone}"></td>
+                                <td th:text="${users.email}"></td>
+                                <td th:text="${users.address}"></td>
+                                <td th:text="${users.utime}"></td>
+                                <td>
+                                    <a th:href="@{/tousersView(id=${users.uid})}">详情</a>&nbsp;
+                                    <a th:href="@{/tousersEdit(id=${users.uid})}">编辑</a>&nbsp;
+                                    <a href="javascript:void(0)" th:data-id="${users.uid}"
+                                        onclick="deleteData('usersDel',this)" )>删除</a>&nbsp;
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+
+
+
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div th:replace="common/pagination_tag"></div>
+                </td>
+            </tr>
+        </table>
+
+
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <script th:src="@{/layer/jquery.min.js}"></script>
+  <script th:src="@{/layer/layer.js}" type="text/javascript"></script>
+</head>
+
+<body>
+<div th:if="${message != null and !#strings.isEmpty(message)}">
+  <script type="text/javascript">
+    console.log('[[${message}]]');
+
+    layer.ready(function() {
+      layer.msg('[[${message}]]', {icon: 1, time: 2000}, function () {
+        // 使用 Thymeleaf 表达式构造 URL
+        var path ='[[${path}]]';
+
+        console.log('path: ' + path);
+
+        if (path) {
+          location.href = path;
+        }
+      });
+    });
+  </script>
+</div>
+
+<div th:if="${alert != null and !#strings.isEmpty(alert)}">
+  <script type="text/javascript">
+    layer.ready(function() {
+      layer.msg('[[${alert}]]', {icon: 2, time: 2000}, function () {
+        history.go(-1);
+      });
+    });
+  </script>
+</div>
+
+<div th:if="${alert2 != null and !#strings.isEmpty(alert2)}">
+  <script type="text/javascript">
+    layer.ready(function() {
+      layer.msg('[[${alert2}]]', {icon: 1, time: 2000}, function () {
+         //关闭当前页面
+        var index = parent.layer.getFrameIndex(window.name);
+        parent.layer.close(index);
+      });
+    });
+  </script>
+</div>
+</body>
+</html>

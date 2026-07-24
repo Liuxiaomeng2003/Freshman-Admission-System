@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.CommentsMapper">
+	<select id="findCommentsList" resultType="Comments">
+		select * from comments 
+	</select>
+
+	<select id="query" parameterType="java.util.Map" resultType="Comments">
+	    select  a.*,b.weix as by1, b.wphoto as by2 
+        from comments a left join users b on a.uid=b.uid  	
+		<where>
+			<if test="id != null and id != 0">
+		    and a.id = #{id}
+			</if>
+			<if test="uid != null and uid != 0">
+		    and a.uid = #{uid}
+			</if>
+			<if test="ctime != null and ctime != ''">
+		    and a.ctime = #{ctime}
+			</if>
+			<if test="catime != null and catime != ''">
+		    and a.catime = #{catime}
+			</if>
+			<if test="condition != null and condition != ''">
+		    ${condition} 
+			</if>
+
+		</where>
+
+    order by ${sort} id desc
+
+		<if test="page">
+			limit #{offset} ,#{pageSize}
+		</if>
+	</select>
+
+	<select id="getCount" parameterType="java.util.Map" resultType="Int">
+		select count(0) from comments a  
+		<where>
+			<if test="id != null and id != 0">
+		    and a.id = #{id}
+			</if>
+			<if test="uid != null and uid != 0">
+		    and a.uid = #{uid}
+			</if>
+			<if test="ctime != null and ctime != ''">
+		    and a.ctime = #{ctime}
+			</if>
+			<if test="catime != null and catime != ''">
+		    and a.catime = #{catime}
+			</if>
+			<if test="condition != null and condition != ''">
+		    ${condition} 
+			</if>
+
+		</where>
+	</select>
+
+	<select id="queryCommentsById" parameterType="int" resultType="Comments">
+    select  a.*,b.weix as by1, b.wphoto as by2 
+     from comments a left join users b on a.uid=b.uid  	 where a.id=#{value}
+	</select>
+
+	<insert id="insertComments" useGeneratedKeys="true" keyProperty="id" parameterType="Comments">
+    insert into comments
+    (uid,cmemo,ctime,canswer)
+    values
+    (#{uid},#{cmemo},now(),#{canswer});
+	</insert>
+
+	<update id="updateComments" parameterType="Comments">
+    update comments 
+		<set>
+			<if test="uid != null ">
+		    uid = #{uid},
+			</if>
+			<if test="cmemo != null ">
+		    cmemo = #{cmemo},
+			</if>
+			<if test="ctime != null ">
+		    ctime = #{ctime},
+			</if>
+			<if test="canswer != null ">
+		    canswer = #{canswer},
+			</if>
+			<if test="catime != null ">
+		    catime = #{catime},
+			</if>
+
+		</set>
+		<where>
+			<if test="condition != null and condition != ''">
+      ${condition}
+			</if>
+			<if test="id != null or id != ''"> id=#{id}
+			</if>
+		</where>
+	</update>
+
+
+	<delete id="deleteComments" parameterType="int">
+    delete from  comments where id=#{value}
+	</delete>
+
+
+
+</mapper>
+
+ 

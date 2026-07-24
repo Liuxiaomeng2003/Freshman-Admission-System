@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.SightsMapper">
+	<select id="findSightsList"  resultType="Sights">
+		select * from sights 
+	</select>
+	
+	<select id="query" parameterType="java.util.Map" resultType="Sights">
+	    select  *  
+        from sights a  	
+		<where>
+      		<if test="id != null and id != 0">
+		    and a.id = #{id}
+		</if>
+		<if test="stitle != null and stitle != ''">
+		    and a.stitle = #{stitle}
+		</if>
+		<if test="sphoto != null and sphoto != ''">
+		    and a.sphoto = #{sphoto}
+		</if>
+		<if test="jing != null and jing != ''">
+		    and a.jing = #{jing}
+		</if>
+		<if test="wei != null and wei != ''">
+		    and a.wei = #{wei}
+		</if>
+		<if test="condition != null and condition != ''">
+		    ${condition} 
+		</if>
+
+    </where>
+
+    order by ${sort} id desc
+
+    <if test="page">
+			limit #{offset} ,#{pageSize}
+		</if>
+	</select>	
+	
+	<select id="getCount" parameterType="java.util.Map" resultType="Int">
+		select count(0) from sights a  
+		<where>
+      		<if test="id != null and id != 0">
+		    and a.id = #{id}
+		</if>
+		<if test="stitle != null and stitle != ''">
+		    and a.stitle = #{stitle}
+		</if>
+		<if test="sphoto != null and sphoto != ''">
+		    and a.sphoto = #{sphoto}
+		</if>
+		<if test="jing != null and jing != ''">
+		    and a.jing = #{jing}
+		</if>
+		<if test="wei != null and wei != ''">
+		    and a.wei = #{wei}
+		</if>
+		<if test="condition != null and condition != ''">
+		    ${condition} 
+		</if>
+
+    </where>
+	</select>	
+	
+	<select id="querySightsById" parameterType="int" resultType="Sights">
+    select  *  
+     from sights a  	 where a.id=#{value}
+  </select>
+ 
+	<insert id="insertSights" useGeneratedKeys="true" keyProperty="id" parameterType="Sights">
+    insert into sights
+    (stitle,sphoto,smemo,jing,wei)
+    values
+    (#{stitle},#{sphoto},#{smemo},#{jing},#{wei});
+  </insert>
+	
+	<update id="updateSights" parameterType="Sights" >
+    update sights 
+    <set>
+		<if test="stitle != null ">
+		    stitle = #{stitle},
+		</if>
+		<if test="sphoto != null ">
+		    sphoto = #{sphoto},
+		</if>
+		<if test="smemo != null ">
+		    smemo = #{smemo},
+		</if>
+		<if test="jing != null ">
+		    jing = #{jing},
+		</if>
+		<if test="wei != null ">
+		    wei = #{wei},
+		</if>
+
+    </set>
+   <where> 
+    <if test="condition != null and condition != ''">
+      ${condition}
+    </if>
+    <if test="id != null or id != ''">
+      id=#{id}
+    </if>
+   </where>     
+  </update>	
+ 
+	
+	<delete id="deleteSights" parameterType="int">
+    delete from  sights where id=#{value}
+  </delete>
+
+	
+	
+</mapper>
+
+ 

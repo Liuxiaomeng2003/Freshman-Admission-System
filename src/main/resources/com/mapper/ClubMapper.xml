@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.ClubMapper">
+
+	<resultMap id="BaseResultMap" type="Club">
+		<id column="id" property="id" />
+		<result column="cname" property="cname" />
+		<result column="cid" property="cid" />
+		<result column="description" property="description" />
+		<result column="category" property="category" />
+		<result column="cpeople" property="cpeople" />
+		<result column="cphoto" property="cphoto" />
+	</resultMap>
+
+	<!-- 动态查询 -->
+	<select id="query" parameterType="map" resultMap="BaseResultMap">
+		SELECT * FROM club
+		<where>
+			<if test="cname != null and cname != ''">
+				AND cname LIKE CONCAT('%', #{cname}, '%')
+			</if>
+			<if test="cid != null and cid != ''">
+				AND cid = #{cid}
+			</if>
+			<if test="category != null and category != ''">
+				AND category = #{category}
+			</if>
+			<if test="cphoto != null and cphoto != ''">
+				AND cphoto = #{cphoto}
+			</if>
+			<if test="description != null">
+				AND description = #{description}
+			</if>
+		</where>
+		<if test="orderField != null and orderDirection != null">
+			ORDER BY ${orderField} ${orderDirection}
+		</if>
+		<if test="start != null and pageSize != null">
+			LIMIT #{start}, #{pageSize}
+		</if>
+	</select>
+
+	<insert id="insertClub" useGeneratedKeys="true" keyProperty="cid" parameterType="Club">
+		insert into club
+		(cname,category,cphoto,description,cpeople)
+		values
+		(#{cname},#{category},#{cphoto},#{description},#{cpeople});
+	</insert>
+
+	<!-- 计数 -->
+	<select id="getCount" parameterType="map" resultType="int">
+		SELECT COUNT(*) FROM club
+		<where>
+			<if test="cname != null and cname != ''">
+				AND cname LIKE CONCAT('%', #{cname}, '%')
+			</if>
+			<if test="cid != null and cid != ''">
+				AND cid = #{cid}
+			</if>
+			<if test="category != null and category != ''">
+				AND category = #{category}
+			</if>
+		</where>
+	</select>
+
+
+
+	<delete id="deleteClub" parameterType="java.lang.Integer">
+		DELETE FROM club WHERE cid = #{cid}
+	</delete>
+
+	<update id="updateClub" parameterType="Club">
+		UPDATE club SET
+		cname = #{cname},
+		cid = #{cid},
+		description = #{description},
+		category = #{category},
+		cpeople = #{cpeople},
+		cphoto = #{cphoto}
+		WHERE cid = #{cid}
+	</update>
+
+	<select id="queryClubById" parameterType="int" resultMap="BaseResultMap" >
+		SELECT * FROM club WHERE cid = #{cid}
+	</select>
+
+	<select id="findClubList" resultMap="BaseResultMap">
+		SELECT * FROM club
+	</select>
+</mapper>

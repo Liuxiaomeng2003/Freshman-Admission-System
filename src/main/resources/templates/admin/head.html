@@ -1,0 +1,124 @@
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+<link th:href="@{/admin/css/app.css}" rel="stylesheet">
+
+<script th:src="@{/layer/jquery.min.js}"></script>
+<script th:src="@{/layer/layer.js}"></script>
+<script>
+    function deleteData(url, element) {
+        var id = $(element).data('id');
+        layer.confirm('您确定要删除吗？', { icon: 3, title: '提示' }, function (index) {
+            layer.close(index);
+            window.location.href = '/' + url + '?id=' + id;
+        });
+    }
+</script>
+<link th:href="@{/admin/css/pro.css}" rel="stylesheet">
+
+
+<style>
+    #show_tab {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    #show_tab thead {
+        background-color: #f8f9fa;
+    }
+
+    #show_tab thead tr {
+        height: 60px;
+        color: #2c3e50;
+        font-weight: 600;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    #show_tab tbody tr {
+        height: 50px;
+        border-bottom: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    #show_tab tbody tr:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    #show_tab td {
+
+        vertical-align: middle;
+    }
+
+    #show_tab img {
+        border-radius: 8px;
+        object-fit: cover;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    #show_tab img:hover {
+        transform: scale(1.1);
+    }
+
+    #show_tab a {
+        display: inline-block;
+        padding: 0px 12px;
+        margin: 0 4px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    #show_tab a:nth-child(1) {
+        /* 详情按钮 */
+        background-color: #3498db;
+        color: white;
+    }
+
+    #show_tab a:nth-child(2) {
+        /* 编辑按钮 */
+        background-color: #2ecc71;
+        color: white;
+    }
+
+    #show_tab a:nth-child(3) {
+        /* 删除按钮 */
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    #show_tab a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 响应式设计 */
+    @media screen and (max-width: 768px) {
+        #show_tab {
+            font-size: 14px;
+        }
+
+        #show_tab td {
+            padding: 10px;
+        }
+
+        #show_tab img {
+            width: 60px;
+            height: 60px;
+        }
+
+        #show_tab a {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+    }
+</style>

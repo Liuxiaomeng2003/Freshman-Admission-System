@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html>
+  <head>
+       <script type="text/javascript" th:inline="javascript">
+       
+           var message=[[${msg}]];
+           var path=[[${npath}]];
+		    var cc=[[${cc}]];
+
+           if(message != null)
+           {
+        	   alert(message);
+			   history.back(-1);
+           }
+		   else 
+		   {
+           if(path != null)
+        	{
+                 document.write("上传成功");
+	            window.parent.document.getElementById(cc).value="/upload/"+path;
+            }
+		   }
+       </script>
+  </head>
+  
+  <body>
+       
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="@{/admin/head.html}"></head>
+<body>
+
+
+
+<div style="width: 95%; padding: 20px;line-height: 29px;" >
+    <table style="width: 100%;text-align: center">
+        <tr>
+            <td>
+                <form th:action="@{/clubsList}" method="post">
+                    <strong> 社团名称:</strong><input name="cname" type="text" id="cname" style="width: 150px;"  />
+
+                    <input name="search" type="submit" border="0" class="btn btn-success w-md"	value='搜索' />
+                </form>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+
+                <table style="width:100%;text-align: center" id="show_tab">
+                    <thead>
+                    <tr>
+                        <td >社团名称</td>
+                        <td >图片</td>
+                        <td >社团介绍</td>
+                        <td >社团类别</td>
+                        <td >社团QQ</td>
+                        <td>操作</td>
+                    </tr>
+
+                    </thead>
+                    <tbody>
+                    <tr th:each="club : ${clubList}">
+                        <td th:text="${club.cname}"></td>
+                        <td><img  th:src="@{${club.cphoto}}" width="80" height="80" /></td>
+                        <td th:text="${club.description != null && club.description.length() > 10 ? club.description.substring(0, 10) : club.description}"></td>
+                        <td th:text="${club.category}"></td>
+                        <td th:text="${club.cpeople}"></td>
+                        <td>
+                            <a th:href="@{/toclubsView(cid=${club.cid})}">详情</a>&nbsp;
+                            <a th:href="@{/toclubsEdit(cid=${club.cid})}">编辑</a>&nbsp;
+                            <a href="#"
+                               th:attr="data-cid=${club.cid}"
+                               class="delete-btn" onclick="del(event)">删除</a>
+
+                            <script>
+                                function del(event){
+                                    const cid = event.currentTarget.dataset.cid;
+                                    if(confirm('确定删除吗？')) {
+                                        window.location.href = '/clubsDel?cid=' + encodeURIComponent(cid);
+                                    }
+                                }
+
+                                // 事件委托方式
+                                // document.addEventListener('click', function(e) {
+                                //     if(e.target.classList.contains('delete-btn')) {
+                                //         const cid = e.target.getAttribute('data-cid');
+                                //         if(confirm('确定删除吗？')) {
+                                //             window.location.href = '/clubsDel?cid=' + encodeURIComponent(cid);
+                                //         }
+                                //     }
+                                // });
+                            </script>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+
+
+
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div th:replace="common/pagination_tag"></div>
+            </td>
+        </tr>
+    </table>
+
+
+
+
+</div>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.PaymentinfoMapper">
+	<select id="findPaymentinfoList" resultType="Paymentinfo">
+		select * from paymentinfo 
+	</select>
+
+	<select id="query" parameterType="java.util.Map" resultType="Paymentinfo">
+	    select  *  
+        from paymentinfo a  	
+		<where>
+			<if test="id != null and id != 0">
+		    and a.id = #{id}
+			</if>
+			<if test="uno != null and uno != ''">
+		    and a.uno = #{uno}
+			</if>
+			<if test="paymentstatus != null and paymentstatus != ''">
+		    and a.paymentstatus = #{paymentstatus}
+			</if>
+			<if test="addtime != null and addtime != ''">
+		    and a.addtime = #{addtime}
+			</if>
+			<if test="paymenttime != null and paymenttime != ''">
+		    and a.paymenttime = #{paymenttime}
+			</if>
+			<if test="condition != null and condition != ''">
+		    ${condition} 
+			</if>
+
+		</where>
+
+    order by ${sort} id desc
+
+		<if test="page">
+			limit #{offset} ,#{pageSize}
+		</if>
+	</select>
+
+	<select id="getCount" parameterType="java.util.Map" resultType="Int">
+		select count(0) from paymentinfo a  
+		<where>
+			<if test="id != null and id != 0">
+		    and a.id = #{id}
+			</if>
+			<if test="uno != null and uno != ''">
+		    and a.uno = #{uno}
+			</if>
+			<if test="paymentstatus != null and paymentstatus != ''">
+		    and a.paymentstatus = #{paymentstatus}
+			</if>
+			<if test="addtime != null and addtime != ''">
+		    and a.addtime = #{addtime}
+			</if>
+			<if test="paymenttime != null and paymenttime != ''">
+		    and a.paymenttime = #{paymenttime}
+			</if>
+			<if test="condition != null and condition != ''">
+		    ${condition} 
+			</if>
+
+		</where>
+	</select>
+
+	<select id="queryPaymentinfoById" parameterType="int" resultType="Paymentinfo">
+    select  *  
+     from paymentinfo a  	 where a.id=#{value}
+	</select>
+
+	<insert id="insertPaymentinfo" useGeneratedKeys="true" keyProperty="id" parameterType="Paymentinfo">
+    insert into paymentinfo
+    (uno,tuition,dormitoryfee,totalamount,paymentstatus,addtime)
+    values
+    (#{uno},#{tuition},#{dormitoryfee},#{totalamount},#{paymentstatus},now());
+	</insert>
+
+	<update id="updatePaymentinfo" parameterType="Paymentinfo">
+    update paymentinfo 
+		<set>
+			<if test="uno != null ">
+		    uno = #{uno},
+			</if>
+			<if test="tuition != null ">
+		    tuition = #{tuition},
+			</if>
+			<if test="dormitoryfee != null ">
+		    dormitoryfee = #{dormitoryfee},
+			</if>
+			<if test="totalamount != null ">
+		    totalamount = #{totalamount},
+			</if>
+			<if test="paymentstatus != null ">
+		    paymentstatus = #{paymentstatus},
+			</if>
+			<if test="addtime != null ">
+		    addtime = #{addtime},
+			</if>
+			<if test="paymenttime != null ">
+		    paymenttime = #{paymenttime},
+			</if>
+
+		</set>
+		<where>
+			<if test="condition != null and condition != ''">
+      ${condition}
+			</if>
+			<if test="id != null or id != ''"> id=#{id}
+			</if>
+		</where>
+	</update>
+
+
+	<delete id="deletePaymentinfo" parameterType="int">
+    delete from  paymentinfo where id=#{value}
+	</delete>
+
+
+
+</mapper>
+
+ 

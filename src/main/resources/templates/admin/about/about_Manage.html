@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="@{/admin/head.html}"></head>
+<body>
+
+
+
+<div style="width: 95%; padding: 20px;line-height: 29px;" >
+    <table style="width: 100%;text-align: center">
+        <tr>
+            <td>
+                <form th:action="@{/aboutList}" method="post">
+                    <strong> 标题:</strong><input name="title" type="text" id="title" style="width: 150px;"  />
+
+                    <input name="search" type="submit" border="0" class="btn btn-success w-md"	value='搜索' />
+                </form>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+
+                <table style="width:100%;text-align: center" id="show_tab">
+                    <thead>
+                    <tr>
+                        <td >标题</td>
+                        <td >内容</td>
+                        <td>操作</td>
+                    </tr>
+
+                    </thead>
+                    <tbody>
+                    <tr th:each="about : ${aboutList}">
+                        <td th:text="${about.title}"></td>
+                        <td th:text="${about.amemo != null && about.amemo.length() > 10 ? about.amemo.substring(0, 10) : about.amemo}"></td>
+                        <td>
+                            <a th:href="@{/toaboutView(id=${about.id})}">详情</a>&nbsp;
+                            <a th:href="@{/toaboutEdit(id=${about.id})}">编辑</a>&nbsp;
+                            <a href="javascript:void(0)" th:data-id="${about.id}" onclick="deleteData('aboutDel',this)")>删除</a>&nbsp;
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+
+
+
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div th:replace="common/pagination_tag"></div>
+            </td>
+        </tr>
+    </table>
+
+
+
+
+</div>
+
+</body>
+</html>
+
+
+

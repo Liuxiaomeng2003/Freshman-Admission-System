@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.NoticeMapper">
+	<select id="findNoticeList"  resultType="Notice">
+		select * from notice 
+	</select>
+	
+	<select id="query" parameterType="java.util.Map" resultType="Notice">
+	    select  *  
+        from notice a  	
+		<where>
+      		<if test="id != null and id != 0">
+		    and a.id = #{id}
+		</if>
+		<if test="condition != null and condition != ''">
+		    ${condition} 
+		</if>
+
+    </where>
+
+    order by ${sort} id desc
+
+    <if test="page">
+			limit #{offset} ,#{pageSize}
+		</if>
+	</select>	
+	
+	<select id="getCount" parameterType="java.util.Map" resultType="Int">
+		select count(0) from notice a  
+		<where>
+      		<if test="id != null and id != 0">
+		    and a.id = #{id}
+		</if>
+		<if test="condition != null and condition != ''">
+		    ${condition} 
+		</if>
+
+    </where>
+	</select>	
+	
+	<select id="queryNoticeById" parameterType="int" resultType="Notice">
+    select  *  
+     from notice a  	 where a.id=#{value}
+  </select>
+ 
+	<insert id="insertNotice" useGeneratedKeys="true" keyProperty="id" parameterType="Notice">
+    insert into notice
+    (nmemo)
+    values
+    (#{nmemo});
+  </insert>
+	
+	<update id="updateNotice" parameterType="Notice" >
+    update notice 
+    <set>
+		<if test="nmemo != null ">
+		    nmemo = #{nmemo},
+		</if>
+
+    </set>
+   <where> 
+    <if test="condition != null and condition != ''">
+      ${condition}
+    </if>
+    <if test="id != null or id != ''">
+      id=#{id}
+    </if>
+   </where>     
+  </update>	
+ 
+	
+	<delete id="deleteNotice" parameterType="int">
+    delete from  notice where id=#{value}
+  </delete>
+
+	
+	
+</mapper>
+
+ 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head th:replace="@{/admin/head.html}"></head>      
+  <body>
+        
+     
+       
+        <div style="width: 95%; padding: 20px;line-height: 29px;" >
+            <form  th:action="@{/noticeEdit}" method="post"  id="form1">
+    <table style="width: 100%;" id="show_tab">
+        
+<tr><td  style="text-align:right; width:20%;">
+<font style='color:red'>*&nbsp;</font>通知内容:</td><td>
+<link th:href="@{/kindeditor/themes/default/default.css}" rel="stylesheet">
+<link th:href="@{/kindeditor/plugins/code/prettify.css}" rel="stylesheet">
+<script th:src="@{/kindeditor/kindeditor.js}"></script>
+<script th:src="@{/kindeditor/lang/zh_CN.js}"></script>
+<script th:src="@{/kindeditor/plugins/code/prettify.js}"></script>
+<script>
+    KindEditor.ready(function(K) {
+        var editor1 = K.create('textarea[name="nmemo"]', {
+            cssPath : '/kindeditor/plugins/code/prettify.css',
+            uploadJson : '/fileUpload',
+            fileManagerJson : '/kindeditor/jsp/file_manager_json.jsp',
+            allowFileManager : true,
+            afterCreate : function() {
+                var self = this;
+                K.ctrl(document, 13, function() {
+                    self.sync();
+                    document.forms['example'].submit();
+                });
+                K.ctrl(self.edit.doc, 13, function() {
+                    self.sync();
+                    document.forms['example'].submit();
+                });
+            }
+        });
+        prettyPrint();
+    });
+</script>
+<textarea id="nmemo"  name="nmemo" cols="100" rows="8" style="width:700px;height:400px;visibility:hidden;" th:utext="${notice.nmemo}"></textarea>
+ </td></tr>
+
+
+        <tr>
+            <td>&nbsp;</td>
+            <td align="left">
+                <input name="id" type="hidden"   th:value='${notice.id}'>
+                <input type="submit" name="btnAdd" value="保 存"      class="btn btn-success w-md" />
+                <input name="btnReturn" type="button" value="返 回"   class="btn btn-warning w-md"  onclick="history.go(-1);"  />
+            </td>
+        </tr>
+    </table>
+</form>
+
+
+
+        </div>
+    
+  </body>
+</html>
+
+
+
+

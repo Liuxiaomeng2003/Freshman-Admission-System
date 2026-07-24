@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+ <head th:replace="@{/admin/head.html}"></head>      
+  <body>
+        
+     
+       
+        <div style="width: 95%; padding: 20px;line-height: 29px;" >
+            
+    <table style="width: 100%;" id="show_tab">
+               <tr><td  style="text-align:right; width:20%;    padding-right: 15px; ">
+ID:</td><td th:text="${about.id}" /></td>
+</tr>
+
+            <tr><td  style="text-align:right; width:20%;    padding-right: 15px; ">
+标题:</td><td th:text="${about.title}" /></td>
+</tr>
+
+            <tr><td  style="text-align:right; width:20%;    padding-right: 15px; ">
+内容:</td><td><p th:utext="${about.amemo}" />
+</td>
+</tr>
+
+
+        <tr>
+            <td>&nbsp;</td>
+            <td align="left">          
+                <input name="btnReturn" type="button" value="返 回"   class="btn btn-success w-md"  onclick="history.go(-1);"  />
+            </td>
+        </tr>
+    </table>
+
+
+        </div>
+    
+  </body>
+</html>
+
+
+

@@ -1,0 +1,54 @@
+
+<style>
+    .pagination {
+        display: inline-block;
+        padding: 0;
+        margin: 0;
+    }
+
+    .pagination li {
+        display: inline;
+        color: #A5537B;
+    }
+
+    .pagination a, .pagination span {
+        color: #A5537B;
+        padding: 8px 16px;
+        text-decoration: none;
+        border: 1px solid #ddd;
+        margin: 0 4px;
+    }
+
+    .pagination a.active {
+        background-color: #A5537B;
+        color: white;
+        border: 1px solid #A5537B;
+    }
+
+    .pagination a:hover:not(.active) {
+        background-color: #ddd;
+    }
+
+    .pagination a.disabled {
+        pointer-events: none;
+        color: #ccc;
+    }
+</style>
+
+<div align="center" style="padding-top: 20px">
+    <div th:if="${pageTotal > 0}">
+        <ul class="pagination">
+            <li><a th:classappend="${currentPageNumber == 1} ? 'disabled'" th:href="${pageUrl + '?pager.offset=0'}">首页</a></li>
+            <li><a th:classappend="${currentPageNumber == 1} ? 'disabled'" th:href="${pageUrl + '?pager.offset=' + ((currentPageNumber-2) * pageItem)}">上一页</a></li>
+            <li th:each="i : ${#numbers.sequence(1, pageTotal)}">
+                <a th:classappend="${i == currentPageNumber} ? 'active'" th:href="${pageUrl + '?pager.offset=' + ((i-1) * pageItem)}" th:text="${i}">1</a>
+            </li>
+            <li><a th:classappend="${currentPageNumber == pageTotal} ? 'disabled'" th:href="${pageUrl + '?pager.offset=' + (currentPageNumber * pageItem)}">下一页</a></li>
+            <li><a th:classappend="${currentPageNumber == pageTotal} ? 'disabled'" th:href="${pageUrl + '?pager.offset=' + ((pageTotal-1) * pageItem)}">尾页</a></li>
+            <li><span>共
+                <b style="color: #ee3d49;" th:text="${itemSize}">0</b>
+                条记录， <span th:text="${currentPageNumber}">0</span>/<span th:text="${pageTotal}">0</span>页</span></li>
+        </ul>
+    </div>
+</div>
+

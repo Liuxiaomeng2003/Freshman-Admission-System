@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="@{/admin/head.html}"></head>
+<body>
+
+<div style="width: 95%; padding: 20px;line-height: 29px;">
+    <table style="width: 100%;" id="show_tab">
+        <tr>
+            <td style="text-align:right; width:20%; padding-right: 15px;">
+                社团ID:
+            </td>
+            <td th:text="${club.cid}"></td>
+        </tr>
+
+        <tr>
+            <td style="text-align:right; width:20%; padding-right: 15px;">
+                社团名称:
+            </td>
+            <td th:text="${club.cname}"></td>
+        </tr>
+
+        <tr>
+            <td style="text-align:right; width:20%; padding-right: 15px;">
+                图片:
+            </td>
+            <td>
+                <img th:src="${club.cphoto}" style="width: 100px;height: 100px" />
+            </td>
+        </tr>
+
+        <tr>
+            <td style="text-align:right; width:20%; padding-right: 15px;">
+                社团介绍:
+            </td>
+            <td>
+                <p th:utext="${club.description}"></p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="text-align:right; width:20%; padding-right: 15px;">
+                社团类别:
+            </td>
+            <td th:text="${club.category}"></td>
+        </tr>
+
+        <tr>
+            <td style="text-align:right; width:20%; padding-right: 15px;">
+                社团社群号:
+            </td>
+            <!-- 修复后的代码 -->
+            <td th:utext="${club.cpeople}"></td>
+        </tr>
+
+        <tr>
+            <td>&nbsp;</td>
+            <td align="left">
+                <input name="btnReturn" type="button" value="返回" class="btn btn-success w-md" onclick="history.go(-1);" />
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
